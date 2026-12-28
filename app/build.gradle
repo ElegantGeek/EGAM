@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0'
+}
+
+android {
+    namespace 'com.accessibilitymanager'
+
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.accessibilitymanager"
+        minSdk 24
+        targetSdk 33
+        versionCode 2
+        versionName "1.0.1"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    // EGUI 插件层 SDK（内含完整上游 Miuix 0.9.5 基线，只声明 EGUI 单坐标）
+    implementation "com.elegantgeek.egui:egui:0.9.0"
+    implementation "androidx.activity:activity-compose:1.13.1"
+    implementation "androidx.core:core-ktx:1.19.1"
+    implementation "dev.rikka.shizuku:api:13.1.5"
+    implementation "dev.rikka.shizuku:provider:13.1.5"
+}

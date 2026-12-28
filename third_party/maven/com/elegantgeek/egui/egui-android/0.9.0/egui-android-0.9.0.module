@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../egui/0.9.0/egui-0.9.0.module",
+    "group": "com.elegantgeek.egui",
+    "module": "egui",
+    "version": "0.9.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-ui",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-blur",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-glass",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "egui.aar",
+          "url": "egui-android-0.9.0.aar",
+          "size": 328426,
+          "sha512": "a3a15867a8245c6f235291ba72e1fa752b756959312280fe42131f8b826b65bd23fbf43c5f647c243585c62619a2e807652a3e5dd20bbd643a2b201191f491d7",
+          "sha256": "cadfd257e02d2ff819b1e259e6dc69ffd9f2b8e388a39c76911f98ef2b059808",
+          "sha1": "cb4fcd4417c16bacb5c72e6df1eb5ca56fec5d59",
+          "md5": "0f73fded812ebde477de48e018f64fb1"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-ui",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-blur",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "top.yukonga.miuix.kmp",
+          "module": "miuix-glass",
+          "version": {
+            "requires": "0.9.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.13.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "egui.aar",
+          "url": "egui-android-0.9.0.aar",
+          "size": 328426,
+          "sha512": "a3a15867a8245c6f235291ba72e1fa752b756959312280fe42131f8b826b65bd23fbf43c5f647c243585c62619a2e807652a3e5dd20bbd643a2b201191f491d7",
+          "sha256": "cadfd257e02d2ff819b1e259e6dc69ffd9f2b8e388a39c76911f98ef2b059808",
+          "sha1": "cb4fcd4417c16bacb5c72e6df1eb5ca56fec5d59",
+          "md5": "0f73fded812ebde477de48e018f64fb1"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "egui-android-0.9.0-sources.jar",
+          "url": "egui-android-0.9.0-sources.jar",
+          "size": 68060,
+          "sha512": "e42ef14a1b74517764ffcf350a69e56ef06f0377153155e6d653a25ca667a2547bc29d1945528ea5a03026c083abeb436ea2be96ca61937170eb46dacc3102c3",
+          "sha256": "85b3f0b02a077b65238a01c9687c87acffcaf4e500ad1eb9a71afb64f283bd4b",
+          "sha1": "de0655194fbb393e79ee5591bbdb1e27cd66a17b",
+          "md5": "d6dafd3a90ba653468fc06c329a1b124"
+        }
+      ]
+    }
+  ]
+}

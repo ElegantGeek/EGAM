@@ -1,0 +1,89 @@
+# EGUI SDK 0.9.0 — 本地 Maven 仓库说明
+
+本压缩包是一份**自包含的本地 Maven 仓库**：同时包含 EGUI 插件层 SDK（`com.elegantgeek.egui:egui:0.9.0`）与它依赖的**完整上游 Miuix 0.9.5** 产物。解压到任意目录、在宿主工程声明这一个仓库并依赖 `com.elegantgeek.egui:egui:0.9.0`，即可解析全部依赖（无需再把 Miuix 模块逐个发布到 mavenLocal）。
+
+```kotlin
+repositories {
+    maven { url = uri("/path/to/EGUI-0.9.0-maven") }
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation("com.elegantgeek.egui:egui:0.9.0")
+}
+```
+
+> 只需声明根坐标 `com.elegantgeek.egui:egui:0.9.0`；KMP 的 Gradle 模块元数据会通过 `available-at` 自动把 Android 消费方解析到 `com.elegantgeek.egui:egui-android:0.9.0`。
+
+## 1. 包内坐标
+
+### EGUI 插件层（`com.elegantgeek.egui`）
+
+- 根模块：`com.elegantgeek.egui:egui:0.9.0`（`.pom` / `.module` / `-sources.jar`）。
+- Android 目标模块：`com.elegantgeek.egui:egui-android:0.9.0`（`.aar` / `.pom` / `.module` / `-sources.jar`）。
+- 包名 / namespace：`com.elegantgeek.egui.ext`；公共 API 前缀 `Eg*`。
+
+### 随包附带、完整上游 Miuix 0.9.5（`top.yukonga.miuix.kmp`）
+
+Android 消费方所需的 7 个必要模块，每个都包含根模块元数据（`.pom` / `.module`）与 `-android` 产物（`.aar` / `.pom` / `.module` / `-sources.jar`）：
+
+| 模块 | 说明 |
+| --- | --- |
+| `top.yukonga.miuix.kmp:miuix-core:0.9.5` | 基础工具 / 圆角与布局能力 |
+| `top.yukonga.miuix.kmp:miuix-material:0.9.5` | 玻璃材质、描边、阴影（`GlassMaterials` 等） |
+| `top.yukonga.miuix.kmp:miuix-squircle:0.9.5` | 连续圆角 |
+| `top.yukonga.miuix.kmp:miuix-icons-symbol:0.9.5` | 符号图标 |
+| `top.yukonga.miuix.kmp:miuix-ui:0.9.5` | 基础 UI 组件与 Miuix 主题（`MiuixTheme` / `ThemeController` / `NavigationBar` / `NavigationRail`） |
+| `top.yukonga.miuix.kmp:miuix-blur:0.9.5` | 背景模糊与 `Backdrop` |
+| `top.yukonga.miuix.kmp:miuix-glass:0.9.5` | 液态玻璃组件与材质（`GlassNavigationBar` / `GlassNavigationRail` 等完整保留） |
+
+这些 Miuix 产物直接来自**完整上游 Miuix 0.9.5 基线**：未对 Miuix 源码、组件、测试、资源做任何删减、改名或补丁；包名仍为 `top.yukonga.miuix.*`，公开类名仍为 `Miuix*` / 上游原名。EGUI 只是在旁边叠加的插件层，不改 Miuix 源码；Miuix 原生导航组件（`NavigationBar` / `NavigationRail` / `GlassNavigationBar` / `GlassNavigationRail`）完整保留，与 `:egui` 的默认 `EgNavigationBar` 互不冲突，宿主按需选用即可。
+
+## 2. 依赖解析
+
+`egui-android:0.9.0` 的 POM 声明：
+
+- `top.yukonga.miuix.kmp:miuix-ui-android:0.9.5`（compile）
+- `top.yukonga.miuix.kmp:miuix-blur-android:0.9.5`（compile）
+- `top.yukonga.miuix.kmp:miuix-glass-android:0.9.5`（compile）
+- `org.jetbrains.compose.foundation:foundation-android:1.13.0`（runtime）
+- `org.jetbrains.kotlin:kotlin-stdlib:2.5.0`
+
+`miuix-*-android` 之间的传递依赖（`miuix-core-android`、`miuix-squircle-android`、`miuix-material-android`、`miuix-icons-symbol-android` 等）全部在包内 `0.9.5` 目录中，因此宿主只需一个本地仓库即可解析。
+
+其余第三方依赖（AndroidX、Jetpack Compose、Material Color Utilities、NavigationEvent 等）由宿主的 `google()` / `mavenCentral()` 解析。
+
+## 3. 0.9.0 SDK 要点
+
+- **完整上游 Miuix + EGUI 插件层**：同一仓库内 Miuix 10 个模块与上游 0.9.5 逐文件一致；`:egui` 只依赖 / 封装 Miuix，做加法，不改 Miuix 源码。
+- **固定主题色（默认绿色）**：`EgTheme` / `rememberEgThemeController` / `EgThemeColor` / `EgColorMode` / `egThemeColorAt(index)`。默认绿色 `#36D167`，共 7 套预设（Green / Blue / Purple / Yellow / Orange / Pink / Teal）；始终以显式 `keyColor` 种子派生配色，不走系统壁纸动态取色（`platformDynamicColors` 路径不可达）。宿主引入 EGUI 后优先调用 `EgTheme`（或使用 `rememberEgThemeController`）。
+- **默认底部悬浮玻璃导航栏**：`EgNavigationBar(items, selectedIndex, onSelect, modifier, backdrop)` + `EgNavItem`，基于 Miuix 液态玻璃材质（`glassPanel` / `GlassMaterials` / `GlassMotion`）绘制底部悬浮胶囊导航；`backdrop = null` 时回退主题实底。只需要默认导航时用 `EgNavigationBar`，不需要再用 Miuix 原生导航组件。
+- **牌堆**：`EgPopupDeck` / `EgPopupDeckHost` / `EgPopupDeckState` 等，按 Miuix 组件与风格拼造的 EGUI 自有组件。
+- **纯 UI 面板**：`EgEglcPanel` 与 `EgEgmPanel` 的状态、回调与文案全部由宿主注入，不包含任何 IO / 网络 / 进程调用。
+- **仓库只保留 SDK**：Demo / 示例 App / APK 已彻底移除；`egui-native`（View 层 UI SDK）作为独立历史模块保留，不参与 Compose SDK Maven 包。
+
+## 4. 版本与重新发布（维护者）
+
+EGUI 版本来自 `build-logic/src/main/kotlin/BuildConfig.kt` 的 `EGUI_SDK_VERSION`；Miuix 基线版本来自 `LIBRARY_VERSION`（当前 `0.9.5`，与上游一致）。
+
+```bash
+# 1) 发布 7 个完整上游 Miuix 模块 + :egui 到本地仓库（各模块 build/repository/local 与 root build/repository/local）
+./gradlew -Prelease \
+  :miuix-core:publishAllPublicationsToLocalRepository \
+  :miuix-squircle:publishAllPublicationsToLocalRepository \
+  :miuix-material:publishAllPublicationsToLocalRepository \
+  :miuix-icons-symbol:publishAllPublicationsToLocalRepository \
+  :miuix-ui:publishAllPublicationsToLocalRepository \
+  :miuix-blur:publishAllPublicationsToLocalRepository \
+  :miuix-glass:publishAllPublicationsToLocalRepository \
+  :egui:publishAllPublicationsToLocalRepository \
+  --no-daemon --console=plain
+
+# 2) 合并打包为 EGUI-<ver>-maven.zip（同时含 com/elegantgeek/egui 与 top/yukonga/miuix/kmp 的 0.9.5 Android 必要产物）
+python3 tools/package_egui_maven.py
+```
+
+输出默认位于 EGUI 源码仓的 `egui-build/dist/EGUI-0.9.0-maven.zip`（可用 `--out-dir` 指定输出目录）。本包含有 `.md5` / `.sha1` / `.sha256` / `.sha512` 校验文件，便于宿主校验。
+
+POM 元数据为 EGUI（Apache-2.0，https://github.com/ElegantGeek/egui）；随包 Miuix 产物的许可证为 Apache-2.0（https://github.com/compose-miuix-ui/miuix）。
