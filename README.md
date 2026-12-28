@@ -1,6 +1,13 @@
 # 无障碍管理器
 > 无障碍管理器（fork 版本名「重启」）：可取代系统无障碍设置页面的无障碍服务管理与保活 App
 
+## 来源
+
+本项目 fork 自 [WuDi-ZhanShen/AccessibilityManager](https://github.com/WuDi-ZhanShen/AccessibilityManager)（无障碍管理器），基于上游源码继续维护（上游停更于 v8）。
+
+- 上游项目：https://github.com/WuDi-ZhanShen/AccessibilityManager
+- 本仓库：https://github.com/ElegantGeek/EGAM
+
 ## 功能
 - 列表展示本机全部无障碍服务，一键开关
 - 无障碍服务保活：被系统关掉后自动补回，并以前台通知提示保活结果
